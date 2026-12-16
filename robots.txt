@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lakheygames.github.io/sitemap.xml
