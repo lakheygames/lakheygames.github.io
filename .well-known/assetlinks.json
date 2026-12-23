@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lakheygames.proofwheel",
+      "sha256_cert_fingerprints": [
+        "F1:EC:2A:0E:CC:98:5E:E4:99:F5:32:DC:15:73:AC:30:75:B3:FA:52:51:4F:2E:2A:F9:1D:1D:43:9A:F4:AB:81"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lakheygames.sumwheel",
+      "sha256_cert_fingerprints": [
+        "EB:6D:0D:B1:FB:1C:8E:BE:11:E0:0A:2D:CC:78:02:C4:8E:20:45:A2:D2:5A:B6:59:47:EE:68:2E:C4:A9:D3:EE"
+      ]
+    }
+  }
+]
