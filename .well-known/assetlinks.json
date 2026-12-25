@@ -18,5 +18,15 @@
         "EB:6D:0D:B1:FB:1C:8E:BE:11:E0:0A:2D:CC:78:02:C4:8E:20:45:A2:D2:5A:B6:59:47:EE:68:2E:C4:A9:D3:EE"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lakheygames.onepigeonlied",
+      "sha256_cert_fingerprints": [
+        "1C:66:BA:25:0B:0D:9F:0E:BC:3A:18:4A:87:D5:52:8F:63:C5:F6:C7:E9:46:88:30:38:D3:56:00:4F:6C:6C:48"
+      ]
+    }
   }
 ]
