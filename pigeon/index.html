@@ -123,7 +123,7 @@ footer .btn{padding:0 14px}
 <li>Everyone tells you one thing about the seating. The evidence is always true.</li>
 <li>Drag the guests to their chairs, or tap a guest and then a chair.</li>
 <li>One story is a lie. Look for stories that can't all be true.</li>
-<li>Left and right are the guest's own, facing the table. Tap a seated guest to see which is which.</li>
+<li>Left and right are the guest's own, facing the table. Tap a seated guest and arrows point to both.</li>
 <li>When everyone is seated, accuse the liar. A wrong guess costs you nothing.</li>
 <li>Some nights have a twist. The yellow card tells you what's different.</li></ol></section>
 <section><h2>Cases</h2><div id="cases"></div></section>
@@ -162,7 +162,7 @@ const wide=()=>c.tw=='wide',seatOf=g=>st.at.indexOf(g),left=()=>c.g.filter(g=>se
 const face=g=>`<svg viewBox="0 0 116 116" aria-hidden="true"><use href="#f${g==1&&c.tw=='wide'?9:g}" width="116" height="116"/></svg>`;
 const bird=(id,x,y,s,k='')=>`<use href="#${id}" x="${x-110*s}" y="${y-226*s}" width="${220*s}" height="${232*s}" class="${k}"/>`;
 const tag=(x,y,t,on,z)=>{const w=(t.length*4.9+14)*z;return`<g transform="translate(${x} ${y})"><rect x="${-w}" y="${-14*z}" width="${w*2}" height="${29*z}" rx="6" fill="${on?'#ffd640':'#fff'}" stroke="#1d1a2b" stroke-width="2.6"/><path d="M${-w+1.4} ${-6.5*z}V${-8*z}Q${-w+1.4} ${-14*z+1.4} ${-w+6} ${-14*z+1.4}H${w-6}Q${w-1.4} ${-14*z+1.4} ${w-1.4} ${-8*z}V${-6.5*z}Z" fill="#e8143c"/><text y="${10*z}" font-size="${20*z}" fill="#1d1a2b" font-family="Gochi Hand,cursive" text-anchor="middle">${t}</text></g>`};
-const pill=(x,y,t)=>`<g transform="translate(${x} ${y})"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="#1d1a2b"/><text y="5" font-size="13" font-weight="700" fill="#ffd640" font-family="Rubik,sans-serif" text-anchor="middle">${t}</text></g>`;
+const pill=(x,y,t)=>{const w=t.length*3.6+9,X=Math.min(Math.max(x,w+3),387-w);return`<g transform="translate(${X} ${y})"><rect x="${-w}" y="-12" width="${w*2}" height="24" rx="12" fill="#1d1a2b"/><text y="5" font-size="13" font-weight="700" fill="#ffd640" font-family="Rubik,sans-serif" text-anchor="middle">${t}</text></g>`};
 const tick=()=>{if(st&&!st.done&&!$('game').hidden&&!document.hidden)st.t+=Math.min(Date.now()-last,120000);last=Date.now()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(st&&!st.done&&!$('game').hidden)st.t+=Math.min(Date.now()-last,120000);store()}last=Date.now()});
 const time=t=>{const s=Math.round(t/1000);return s<60?s+' s':Math.floor(s/60)+' min '+s%60+' s'};
@@ -179,7 +179,11 @@ $('play').textContent=n==CASES.length?'Play again':n||db.c[nx]?`Play case ${nx+1
 const ICON=['','<path d="m5 11.5 4 4L17 7"/>','<path d="M7.6 8.2a3.4 3.4 0 1 1 4.9 3c-1 .5-1.5 1.100-1.500 2.200M11 17.200v.1"/>'];
 const mark=n=>`<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
 const X='<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="m5 5 12 12M17 5 5 17"/></svg>';
-const drawBoard=()=>{const N=c.M,{s,p}=LAYOUT[N],z=N>6?.86:.95,ss=sel==null||sel==8?-1:seatOf(sel),L=ss<0?-1:(ss+(sel==1&&wide()?2:1))%N,R=ss<0?-1:(ss+N-1)%N,end=mode=='end';
+const SIDED={s:2,t:3,z:2},sideNow=()=>{if(sel==null||sel==8||mode!='play')return-1;const q=c.say[sel];if(q[0]=='q'){const n=seatOf(sel);return n<0?-1:n<c.M/2?0:1}return SIDED[q[0]]?q[SIDED[q[0]]]:-1};
+const dash=(a,b)=>`<path d="M195 ${a}V${b}" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 9"/>`;
+const signs=v=>(v<0?'':`<rect x="${v?195:-600}" y="-300" width="795" height="900" fill="#ffd640" opacity=".42"/>`)+dash(-212,470)+[['bin',36,0],['fountain',354,1]].map(([t,x,k])=>`<g transform="translate(${x} 409)" font-family="Gochi Hand" font-size="17" fill="#1d1a2b" text-anchor="middle"><rect x="-34" y="-21.5" width="68" height="43" rx="7" fill="${k==v?'#ffd640':'#fff'}" stroke="#1d1a2b" stroke-width="3"/><text y="-3">${t}</text><text y="14">side</text></g>`).join('');
+const arrow=(a,b,s)=>{const x=a[0],y=a[1]-80*s,d=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[0]-a[0])/d,v=(b[1]-a[1])/d,P=(t,o)=>`${(x+u*t-v*o).toFixed(1)} ${(y+v*t+u*o).toFixed(1)}`,t=46*s,h=d-50*s;return`<path d="M${P(t,5)}L${P(h-17,5)}L${P(h-17,13)}L${P(h,0)}L${P(h-17,-13)}L${P(h-17,-5)}L${P(t,-5)}Z" fill="#5ad1e6" stroke="#1d1a2b" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"/>`};
+const drawBoard=()=>{const sided=!(c.M%2)&&c.tw!='wide'&&[...Object.values(c.say),...c.facts].some(q=>'stzq'.includes(q[0]));const N=c.M,{s,p}=LAYOUT[N],z=N>6?.86:.95,ss=sel==null||sel==8?-1:seatOf(sel),L=ss<0?-1:(ss+(sel==1&&wide()?2:1))%N,R=ss<0?-1:(ss+N-1)%N,end=mode=='end';
 const one=n=>{const[x,y]=p[n],h=st.at[n],g=who(n),k=end&&c.k.includes(g),on=g!=null&&g==sel,W=wide()&&g==1,img=W?h==9?'a2':'a1':'b'+g;let o='';
 if(glow?.includes(n))o+=`<ellipse class="glow" cx="${x}" cy="${y-62*s}" rx="${104*s}" ry="${112*s}" fill="#ffd640" stroke="#1d1a2b" stroke-width="3"/>`;
 o+=bird(n?'cr':'bo',x,y-4*s,n?g==null?s*1.18:s:s*1.24);
@@ -193,7 +197,7 @@ const top=[],low=[];p.forEach(([,y],n)=>(y>400?low:top).push(n));top.sort((a,b)=
 let belt='';if(wide()&&seatOf(1)>=0){const a=p[seatOf(1)],b=p[(seatOf(1)+1)%N],q=`M${a[0]} ${a[1]-34*s}L${b[0]} ${b[1]-34*s}`;belt=`<path d="${q}" stroke="#1d1a2b" stroke-width="${40*s}"/><path d="${q}" stroke="#c4955a" stroke-width="${26*s}"/>`}
 let msg='',tail='';const w0=end?c.k[0]:sel;
 if(w0!=null&&(end||mode=='play')){msg=end?BUSTED[w0]:w0==8?'Nobody ever sat here.':say(c.say[w0]);const n=seatOf(w0);if(n>=0){const[x,y]=p[n],hx=x,hy=y-118*s,cx=195,cy=TY-4,d=Math.hypot(hx-cx,hy-cy),ux=(hx-cx)/d,uy=(hy-cy)/d,r=d-52*s;tail=`<path d="M${cx-uy*20} ${cy+ux*20}L${cx+ux*r} ${cy+uy*r}L${cx+uy*20} ${cy-ux*20}Z" fill="#fff" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/>`}}
-$('scene').innerHTML=`<svg viewBox="0 0 390 440" aria-hidden="true"><use href="#r${N%2||wide()?1:2}"/>${belt}${top.map(one).join('')}<use href="#tb" x="195" y="${TY}"/>${low.map(one).join('')}${tail}${L>=0?pill(p[L][0],Math.max(p[L][1]-206*s,16),'Left')+pill(p[R][0],Math.max(p[R][1]-206*s,16),'Right'):''}</svg>`+(msg?`<div id="bubble">${msg}</div>`:'')
+$('scene').innerHTML=`<svg viewBox="0 0 390 440" aria-hidden="true"><use href="#r${N%2||wide()?1:2}"/>${sided?signs(sideNow()):''}${belt}${top.map(one).join('')}<use href="#tb" x="195" y="${TY}"/>${sided?dash(196,206)+dash(288,302):''}${low.map(one).join('')}${tail}${L>=0?arrow(p[(ss+(sel==1&&wide()?1:0))%N],p[L],s)+arrow(p[ss],p[R],s)+pill(p[L][0],Math.max(p[L][1]-226*s,16),NAMES[sel]+"'s left")+pill(p[R][0],Math.max(p[R][1]-226*s,16),NAMES[sel]+"'s right"):''}</svg>`+(msg?`<div id="bubble">${msg}</div>`:'')
 +(end?'':st.at.map((g,n)=>`<button class="seat" data-s="${n}" style="left:${p[n][0]/3.9}%;top:${p[n][1]/4.4}%" aria-label="${n==0?'Boss chair':'Chair '+(n+1)}${st.at[n]!=null?', '+(st.at[n]==9?'Kevin again':LABEL(st.at[n])):', nobody yet'}"></button>`).join(''));fresh=null};
 const drawList=()=>{const el=$('list'),keep=el.scrollTop,play=mode=='play';$('bar').hidden=!play;
 $('title').textContent=mode=='pick'?c.k.length>1?'Which two lied?':'Who lied?':mode=='end'?`${names(c.k)} did it`:sel!=null?sel==8?'Tap the chair nobody used':seatOf(sel)<0?`Tap a chair for ${NAMES[sel]}`:`Move ${NAMES[sel]}`:TITLES[i];
