@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You got challenged · One Pigeon Lied</title>
+<meta name="description" content="Solve the exact same case and beat the time.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Pigeon Lied">
+<meta property="og:title" content="You got challenged to a One Pigeon Lied duel">
+<meta property="og:description" content="Same case, one winner. Tap to play.">
+<meta property="og:image" content="https://lakheygames.github.io/onepigeonlied/img/feature.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/onepigeonlied/img/icon.png">
+<meta name="theme-color" content="#ffd640">
+<link rel="preload" href="/assets/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body class="op duel">
+<main>
+<img class="icon" src="/onepigeonlied/img/icon.png" width="88" height="88" alt="">
+<h1 id="title">You got challenged</h1>
+<p id="lead">Solve the exact same case in One Pigeon Lied and beat the time.</p>
+<a class="btn dark" id="open" href="https://play.google.com/store/apps/details?id=com.lakheygames.onepigeonlied" hidden>Play the duel</a>
+<a class="btn dark" id="store" href="https://play.google.com/store/apps/details?id=com.lakheygames.onepigeonlied">Get One Pigeon Lied on Google Play</a>
+<p class="muted" id="keep" hidden>New to One Pigeon Lied? Install it from here and your duel will be waiting when you open it.</p>
+<div id="manual" hidden>
+<p class="muted">Or enter this code in One Pigeon Lied › Duels:</p>
+<span class="code" id="code"></span>
+</div>
+<p class="muted">A murder mystery logic game. Seat the pigeons from what they say, then find the one that lied.</p>
+</main>
+<footer class="muted"><a href="/onepigeonlied/privacy/">Privacy policy</a> · <a href="/onepigeonlied/terms/">Terms of use</a></footer>
+<script>
+(function(){
+var get=function(id){return document.getElementById(id)};
+var raw=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+if(!/^[0-9A-HJKMNP-TV-Z]{12}$/.test(raw)){
+get('title').textContent='This duel link is incomplete';
+get('lead').textContent='Ask your friend to send it again.';
+return;
+}
+var store='https://play.google.com/store/apps/details?id=com.lakheygames.onepigeonlied&referrer='+encodeURIComponent('duel='+raw);
+get('code').textContent=raw.replace(/(.{4})(?=.)/g,'$1-');
+get('manual').hidden=false;
+get('store').href=store;
+if(/Android/i.test(navigator.userAgent)){
+get('open').href='intent://onepigeonlied/duel/'+raw+'#Intent;scheme=lakheygames;package=com.lakheygames.onepigeonlied;S.browser_fallback_url='+encodeURIComponent(store)+';end';
+get('open').hidden=false;
+get('store').classList.add('second');
+get('keep').hidden=false;
+}else{
+get('lead').textContent='One Pigeon Lied is on Android only for now. Open this link on an Android phone to solve the exact same case and beat the time.';
+}
+})();
+</script>
+</body>
+</html>
